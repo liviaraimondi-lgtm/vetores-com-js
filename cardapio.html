@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+body{
+        text-align: center;
+        font-family: arial;
+
+}
+.card{
+    border: 1px solid brown;
+    width: 250px;
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 10px;
+
+}
+    </style>
+</head>
+<body>
+     <h1>cardapio digital</h1>
+     <div id= "cardapio"></div>
+
+     <script>
+        let produtos = [
+            {
+                nome: "x-burguer",
+                preco: 19.50,
+                categoria: "lanche"
+            },
+            {
+                nome: "pizaa de calabresa",
+                preco: 120.00,
+                categoria: "lanche"
+            }
+
+        ];
+
+        function listaprodutos(){
+            let cardapio = document.getElementById("cardapio");
+
+            cardapio.innerHTML = "";
+
+            for(let i = 0; i < produtos.length; i++){
+                cardapio.innerHTML += 
+                "<div class='card'>" +
+                    "<h2>" + produtos[i].nome + "</h2>" + 
+                    "<p>" + produtos[i].preco + "</p>" +
+                    "<p>" + produtos[i].categoria + "</p>" +
+                    "</div>"
+
+            }
+        }
+
+        listaprodutos();
+     </script>
+
+</body>
+</html>

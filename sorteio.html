@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+      button{
+        background-color: brown;
+        color: antiquewhite;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+        height: 50px;
+        width: 300px;
+      }
+      button:hover{
+        background-color: rgb(3, 119, 80);
+        color: brown;
+      }
+
+      #ultimoitem{
+        color: darkred;
+      }
+    </style>
+</head>
+<body>
+    <h1> sorteio caixa premiada </h1>
+    <button onclick="abrircaixa()">abrir caixa</button>
+    <button onclick="mostarinventario()">mostrar inventario</button>
+
+    <h2 id="ultimoitem"></h2>
+    <h2 id= "colecao"></h2>
+
+    <script>
+      let itenspossiveis = [ 
+        "madeira",
+        "martelo",
+        "espada",
+        "cristal mistico",
+        "arco do caçador",
+        "saco de moedas",
+        "pedra de fuego",
+        "escudo de ferro"
+      ]
+
+      //vetro que armazena os intes pelo jogador
+      let inventario = []
+
+      function abrircaixa(){
+        let sorteado = Math.floor(Math.random() * itenspossiveis.length)
+
+        // pegar i utem da posicao sortedao
+        let item = itenspossiveis[sorteado]
+
+        inventario.push(item);
+         //mostrar o item na tela
+         document.getElementById("ultimoitem").innerHTML = "voce recebeu: " + item;
+
+      }
+       function mostarinventario(){
+        let lista = document.getElementById("colecao");
+        //limpa a lista
+        lista.innerHTML = "";
+
+        //percorre o vetor invntario e mostra na telinha
+        for(let i = 0; i < inventario.length; i++){
+            lista.innerHTML +=
+            lista.innerHTML += "<li>" + (i + 1) + "º item: " + inventario[i] + "</li>";
+        }
+       }
+    </script>
+</body>
+</html>
